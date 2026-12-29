@@ -1,0 +1,126 @@
+/* Common styles */
+:root {
+  --ink: #202630;
+  --body: #323a44;
+  --muted: #596371;
+  --line: #dfe3e7;
+  --link: #214e74;
+  --paper: #f7f8f9;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body);
+  font: 1.025rem/1.58 system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness: 1px }
+a:hover { color: #0c345b; text-decoration: underline }
+a:focus-visible { outline: 3px solid #3374a9; outline-offset: 4px; border-radius: 3px }
+h1, h2, strong { color: var(--ink) }
+h1 { margin: 0; font-size: clamp(2.1rem, 5vw, 2.6rem); line-height: 1.16; letter-spacing: -.038em; font-weight: 720 }
+nav, .social { display: flex; flex-wrap: wrap; align-items: center }
+nav a, .brand, .social a { text-decoration: none; color: var(--ink) }
+
+/* Homepage */
+.home {
+  width: min(100% - 44px, 610px);
+  margin: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 46px 0;
+}
+.portrait {
+  display:block;
+  width: 124px;
+  height: 124px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 21px;
+}
+.summary {
+  margin: 16px 0 0;
+  padding: 17px 0;
+  border-block: 1px solid var(--line);
+  text-wrap: pretty;
+}
+.summary a { color: inherit; text-decoration-color: #9faab5 }
+.social { padding: 10px 0; margin-left: -9px; gap: 1px }
+.social a {
+  width: 43px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+.social a:hover { color: var(--link); background: #e8edf2 }
+.social svg { width: 23px; height: 23px; display:block }
+.home nav { border-top: 1px solid var(--line); padding-top: 20px; gap: 11px }
+.home nav a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  min-height: 45px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: .99rem;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgb(23 39 61 / 4%);
+}
+.home nav a:hover { background: #edf2f7; border-color: #afbdcc; color: var(--link); text-decoration: none }
+.external { width: .84em; height: .84em }
+
+/* Interior pages */
+.inner { width: min(100% - 44px, 800px); margin: auto }
+header, footer {
+  display: flex;
+  gap: 8px 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+header { border-bottom: 1px solid var(--line) }
+.brand { font-size: 1.2rem; font-weight: 680; letter-spacing: -.025em }
+.inner nav { gap: 0 22px; margin-left: auto }
+.inner nav a { display:flex; align-items: center; gap: 4px; min-height: 44px; color: var(--muted); font-size: .92rem; font-weight: 500 }
+.inner nav a[aria-current] { color: var(--link); text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px }
+.inner main { margin: clamp(38px, 7vw, 68px) 0 64px }
+.inner h1 { margin-bottom: 26px }
+h2 { font-size: 1.28rem; line-height: 1.35; letter-spacing: -.02em; margin: 36px 0 4px }
+.entry { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; gap: 18px; padding: 20px 0 }
+.entry + .entry { border-top: 1px solid var(--line) }
+.entry strong { font-size: 1.08rem; letter-spacing: -.01em; font-weight: 620; line-height: 1.42; display: block }
+.entry p, .note, footer { font-size: .92rem; color: var(--muted) }
+.entry p { margin: 6px 0 0 }
+.note { white-space: nowrap; font-variant-numeric: tabular-nums }
+a.note { color: var(--link); font-weight: 570 }
+.bio { max-width: 66ch; font-size: 1.08rem; line-height: 1.72 }
+footer { border-top: 1px solid var(--line); padding: 22px 0 32px }
+footer a { text-decoration: none }
+@media(max-width: 695px) {
+  header { gap: 3px; padding: 18px 0 7px }
+  .inner nav { width: 100%; justify-content: space-between; gap: 0 9px }
+  .inner nav a { font-size: clamp(.78rem, 3.55vw, .95rem) }
+  .inner nav .external { display: none }
+  .entry { grid-template-columns: 1fr; gap: 7px; justify-items: start }
+  .home nav { gap: 9px }
+  .home nav a { padding-inline: 14px }
+}
+@media(max-width: 550px) {
+  .portrait { width: 102px; height: 102px; border-radius: 13px }
+  .home nav { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)) }
+  .home nav a { grid-column: span 2; padding-inline: 3px; font-size: .94rem }
+  .home nav a:nth-last-child(-n+2) { grid-column: span 3 }
+}
+@media(max-width: 355px) {
+  .home, .inner { width: calc(100% - 32px) }
+  .home nav a { font-size: .85rem }
+}
